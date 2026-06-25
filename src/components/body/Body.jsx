@@ -5,11 +5,11 @@ const handleImgError = (e) => {
 };
 
 import { Link } from "react-router-dom";
-import sabbathLesson from "../../assets/sabbathLesson22026.png";
+import sabbathLesson from "../../assets/sabbathLesson32026.png";
 import sermonImg from "../../assets/sermon.jpg";
 import bibleStudyImg from "../../assets/bible-study.jpg";
 import articoli from "../../data/articoli";
-import Lezionario from "../../documents/Lezionario-2-2026.pdf";
+import Lezionario from "../../documents/Lezionario-3-2026.pdf";
 import NewsSlider from "../news/NewsSlider";
 import Header from "../header/Header";
 
@@ -84,48 +84,40 @@ const Body = () => {
             <h2 className="text-3xl font-bold mb-4">Lezioni della Scuola del Sabato</h2>
             <div className="bg-white p-6 rounded-lg shadow-lg max-w-3xl overflow-y-auto h-96">
               <p className="text-gray-700 text-justify leading-relaxed">
-                La Bibbia è stata scritta e divinamente preservata come guida ispi-
-                rata per noi. Le storie che contiene offrono innumerevoli lezioni per la
-                nostra vita personale e per i tempi in cui viviamo. Questo resoconto
-                dell’opera di Dio attraverso la storia delle nazioni e del Suo popolo ci
-                incoraggia e ci assicura del Suo amore. E la sua testimonianza più pre-
-                ziosa — il racconto della vita e del messaggio di Gesù — risveglia in noi
-                l’amore per Dio, “perché Egli ci ha amati per primo” (1 Giovanni 4:19).
-                Uno degli aspetti più affascinanti del nostro Dio, rivelato nella Bib-
-                bia, è la Sua prescienza: Egli può vedere “la fine sin dal principio” (Isaia
-                46:10). Questo Gli permette di usare il Suo potere infinito per far sì
-                che “tutte le cose cooperino al bene di quelli che amano Dio” (Romani
-                8:28). Inoltre, di tanto in tanto Egli sceglie di rivelare al Suo popolo “le
-                cose che devono avvenire fra breve” (Apocalisse 1:1). Ciò rafforza la
-                nostra fiducia nel Suo amore e nella Sua provvidenza, ed è una delle
-                prove dell’ispirazione divina della Bibbia. Il fatto che le profezie si si-
-                ano costantemente adempiute nelle pagine della storia e negli eventi
-                attuali dimostra che la Parola di Dio è ben più di un’invenzione umana.
-                La profezia è di vitale importanza per i figli di Dio. La Sua bene-
-                dizione è pronunciata su colui “che legge, e su coloro che ascoltano
-                le parole di questa profezia e osservano le cose che vi sono scritte”
-                (Apocalisse 1:3).
-                Tra gli scritti dei profeti, due si distinguono per contenere predi-
-                zioni dettagliate e sistematiche sui grandi sviluppi della storia. A Da-
-                niele e a Giovanni furono affidati questi messaggi speciali, e i loro
-                libri — Daniele e L’Apocalisse — sono il tema dell’edizione di questo
-                trimestre del Lezionario della Scuola del Sabato.
-                Nei prossimi tre mesi, gli studenti della Scuola del Sabato studie-
-                ranno le storie di Daniele e Giovanni, e alcune delle parti fondamen-
-                tali delle profezie che essi registrarono. Queste costituiscono una
-                struttura di riferimento per comprendere il messaggio avventista e i
-                movimenti spirituali e politici del passato e del presente.
-                Sebbene in questo trimestre non vi sia spazio sufficiente per trat-
-                tare ogni parte di entrambi i libri, si incoraggiano gli studenti ad ap-
-                profondirne l’intero contenuto, insieme alle loro relazioni e connes-
-                sioni con il resto della Bibbia.
-                Una delle migliori risorse a disposizione di studenti e insegnanti
-                della Scuola del Sabato per comprendere i dettagli di queste profezie
-                è il classico libro di Uriah Smith, Thoughts on Daniel and the Reve-
-                lation (Le profezie di Daniele e Le profezie dell’Apocalisse). Lo rac-
-                comandiamo vivamente come aiuto allo studio per tutto il trimestre.
-                È la nostra preghiera che siate benedetti dal vostro studio di que-
-                ste profezie, poiché davvero “il tempo è vicino” (Apocalisse 1:3).
+                La serie di lezioni per lo studio di questo trimestre, "Camminare con Gesù", è ba-
+                sata sul libro Steps to Christ (Passi verso Gesù). Questo può essere letto, capitolo
+                dopo capitolo, come un commentario alle lezioni delle Scritture.
+                Alcuni studenti della Scuola del Sabato ricorderanno quando questo soggetto fu
+                trattato l’ultima volta, nel primo trimestre del 1980. È per noi una gioia ripresen-
+                tarlo oggi con una nuova veste e materiale aggiuntivo, ma con le stesse profonde
+                verità annunciate tanto tempo fa.
+                Troppo spesso gli uomini pensano al loro Padre celeste come a qualcuno di fred-
+                do e distante, un giudice severo e austero. Essi trascurano la profondità del Suo
+                amore verso di loro e la tenera cura che Egli custodisce nel Suo cuore per tutti i
+                Suoi figli.
+                L’amore di Dio dovrebbe essere la prima cosa a essere presentata. A questo deve
+                poi seguire la realtà che il peccatore è impotente e senza speranza, e ha bisogno di
+                un Salvatore. La vita di Cristo, che venne per salvare i peccatori, dimostra che vi
+                è una via sicura per ritornare al Padre celeste.
+                Gli argomenti trattati in queste lezioni riguardano le esperienze fondamentali del-
+                la vita cristiana e sono particolarmente adatti al credente nuovo nella fede che de-
+                sidera crescere nella grazia. Tutti i credenti dovrebbero rivedere questi temi di
+                volta in volta, non solo per il proprio beneficio, ma anche per conoscere la via mi-
+                gliore per aiutare altri a venire a Cristo.
+                Una presentazione ordinata delle verità dottrinali può condurre a una chiara com-
+                prensione e alla loro accettazione, e rendere una persona idonea a essere accolta
+                come membro di chiesa. Ma se tale persona non viene messa in comunione con
+                Cristo, essa non ha alcuna vita reale — vita eterna. In verità, solo colui che "crede
+                nel Figliuolo ha vita eterna" (Giovanni 3:36).
+                Ogni membro della Scuola del Sabato dovrebbe avere la testimonianza dello Spi-
+                rito insieme al proprio spirito di essere realmente adottato nella famiglia di Dio.
+                Ciascuno dovrebbe comprendere che il proprio esempio, la propria continua di-
+                pendenza dal Padre celeste, in ogni tempo e per ogni cosa, devono essere reali e
+                pratici. È necessario qualcosa di più di un debole amore umano. Tutti hanno biso-
+                gno dell’amore di Dio — dell’amore disinteressato di Dio — impiantato nel cuo-
+                re e nell’anima, affinché possano amare come Egli ha amato.
+                Possa questa essere l’esperienza di ogni singolo membro della Scuola del Sabato.
+              
                 Il Dipartimento della Scuola del Sabato della Conferenza Generale
               </p>
             </div>

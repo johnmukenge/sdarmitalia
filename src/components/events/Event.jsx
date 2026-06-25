@@ -1,16 +1,69 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Calendar, MapPin, Clock, Users } from "lucide-react";
 import Navbar from "../navbar/Navbar";
 import apiClient from "../../services/apiClient";
 
-// Import conference flyers
-const ConferenzaFlyer1 = new URL("../../assets/news/Conferenza Aprile 2026.jpeg", import.meta.url).href;
-const ConferenzaFlyer2 = new URL("../../assets/news/Conferenza aprile 2026 2.jpeg", import.meta.url).href;
+
+// Import concluded conference gallery images
+const aprile2026Gallery = [
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 1.jpeg", import.meta.url).href,
+    caption: "Sii tu una benedizione: la gioia della comunione fraterna si riflette nei nostri volti."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 2.jpeg", import.meta.url).href,
+    caption: "La presenza di Dio si manifesta dove due o tre sono riuniti nel Suo nome."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 3.jpeg", import.meta.url).href,
+    caption: "Ogni sorriso è un dono che illumina il cuore del prossimo."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 4.jpeg", import.meta.url).href,
+    caption: "La lode e il canto elevano lo spirito e uniscono la comunità."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 5.jpeg", import.meta.url).href,
+    caption: "Insieme, come famiglia spirituale, cresciamo nella fede e nell’amore."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 6.jpeg", import.meta.url).href,
+    caption: "La Parola condivisa accende nuove speranze e rafforza la nostra missione."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 7.jpeg", import.meta.url).href,
+    caption: "La preghiera ci unisce e ci rende strumenti di pace."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 8.jpeg", import.meta.url).href,
+    caption: "Ogni incontro è un’opportunità per testimoniare la grazia di Cristo."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 9.jpeg", import.meta.url).href,
+    caption: "La benedizione si moltiplica quando viene condivisa con gioia."
+  },
+  {
+    src: new URL("../../assets/events/aprile2026/sii tu una benedizione 10.jpeg", import.meta.url).href,
+    caption: "Ringraziamo il Signore per ogni momento vissuto insieme nella Sua presenza."
+  },
+];
+
+
+const getYear = (dateString) => {
+  const d = new Date(dateString);
+  return d.getFullYear();
+};
 
 const Event = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentSlides, setCurrentSlides] = useState([]);
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [availableYears, setAvailableYears] = useState([]);
+  // Modal per lightbox
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalImages, setModalImages] = useState([]);
+  const [modalIndex, setModalIndex] = useState(0);
 
   // Carica eventi dall'API
   useEffect(() => {
@@ -21,30 +74,43 @@ const Event = () => {
         const eventiData = response.data?.eventi || [];
         
         // Mappa i dati del database con il formato del componente
-        const mappedEvents = eventiData.map(evento => ({
-          id: evento._id,
-          title: evento.title,
-          images: [ConferenzaFlyer1, ConferenzaFlyer2],
-          description: evento.description,
-          date: new Date(evento.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + 
-                (evento.endDate ? ' - ' + new Date(evento.endDate).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''),
-          time: "Venerdì ore 19:00 - Domenica ore 16:00",
-          location: evento.location,
-          organizer: evento.organizer,
-          tags: evento.tags || [],
-          highlights: [
-            "Ospite: Tesoriere della GC - Pst. Guidini Wagner",
-            "Workshop tematici sull'amministrazione Cristiana",
-            "Momenti di musica sacra con Quartetto del Brasile e Portogallo",
-            "Momenti di preghiera e comunione",
-            "Programma specifico per le donne"
-          ],
-          status: "upcoming",
-          featured: evento.featured || false
-        }));
-        
+        const mappedEvents = eventiData.map(evento => {
+          const year = getYear(evento.date);
+          // Supporto galleria: evento.gallery [{src, caption}] oppure fallback su images
+          const gallery = evento.gallery && Array.isArray(evento.gallery) && evento.gallery.length > 0
+            ? evento.gallery
+            : (evento.images ? evento.images.map(src => ({ src, caption: "" })) : []);
+          return {
+            id: evento._id,
+            title: evento.title,
+            shortDescription: evento.shortDescription || "", // nuovo campo opzionale
+            gallery,
+            images: gallery.length > 0 ? gallery.map(img => img.src) : [],
+            description: evento.description,
+            date: new Date(evento.date).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + 
+                  (evento.endDate ? ' - ' + new Date(evento.endDate).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''),
+            rawDate: evento.date,
+            year,
+            time: "Venerdì ore 19:00 - Domenica ore 16:00",
+            location: evento.location,
+            organizer: evento.organizer,
+            tags: evento.tags || [],
+            highlights: [
+              "Ospite: Tesoriere della GC - Pst. Guidini Wagner",
+              "Workshop tematici sull'amministrazione Cristiana",
+              "Momenti di musica sacra con Quartetto del Brasile e Portogallo",
+              "Momenti di preghiera e comunione",
+              "Programma specifico per le donne"
+            ],
+            status: "upcoming",
+            featured: evento.featured || false
+          };
+        });
         setEvents(mappedEvents);
         setCurrentSlides(mappedEvents.map(() => 0));
+        // Calcola anni disponibili
+        const years = Array.from(new Set(mappedEvents.map(ev => ev.year))).sort((a, b) => b - a);
+        setAvailableYears(years);
       } catch (error) {
         console.error('Errore nel caricamento eventi:', error);
       } finally {
@@ -75,34 +141,44 @@ const Event = () => {
           }, 4000)
         : null
     );
-    return () =>
-      intervals.forEach((interval) => interval && clearInterval(interval));
-  }, []);
+    return () => intervals.forEach((interval) => interval && clearInterval(interval));
+  }, [events]);
+
+  // Render
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <span className="text-2xl text-blue-700 font-bold">Caricamento eventi...</span>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-gradient-to-b from-blue-50 to-white min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 pb-24">
       <Navbar />
-
-      {/* Header */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16 px-4">
-        <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Eventi e Conferenze
-          </h1>
-          <p className="text-xl md:text-2xl text-blue-100">
-            Momenti di comunione, crescita spirituale e celebrazione della fede
-          </p>
-        </div>
-      </section>
-
-      {/* Events Container */}
-      <section className="container mx-auto py-16 px-4">
-        <div className="space-y-16">
-          {events.map((event, idx) => (
-            <div
-              key={event.id}
-              className="group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+      <section className="max-w-6xl mx-auto px-4 md:px-8 py-16">
+        {/* FILTRO ANNO */}
+        <div className="mb-12 flex flex-col md:flex-row items-center gap-4 justify-between">
+          <h2 className="text-3xl md:text-4xl font-bold text-blue-900">Eventi {selectedYear}</h2>
+          <div className="flex items-center gap-2">
+            <label htmlFor="year-select" className="text-lg font-semibold text-blue-700">Filtra per anno:</label>
+            <select
+              id="year-select"
+              value={selectedYear}
+              onChange={e => setSelectedYear(Number(e.target.value))}
+              className="rounded-lg border border-blue-300 px-4 py-2 text-lg bg-white text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-400"
             >
+              {availableYears.map(year => (
+                <option key={year} value={year}>{year}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* EVENT LIST */}
+        <div className="space-y-20">
+          {events.filter(ev => ev.year === selectedYear).map((event, idx) => (
+            <div key={event.id || idx} className="bg-white rounded-3xl shadow-xl overflow-hidden group">
               {/* Featured Badge */}
               {event.featured && (
                 <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-center py-3 px-4">
@@ -111,57 +187,60 @@ const Event = () => {
                   </span>
                 </div>
               )}
-
               <div className="flex flex-col lg:flex-row">
                 {/* Image Gallery Section */}
                 <div className="relative flex-shrink-0 w-full lg:w-1/2 overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100">
-                  <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[500px] flex items-center justify-center">
+                  <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[500px] flex items-center justify-center cursor-pointer"
+                    onClick={() => {
+                      setModalImages(event.gallery || []);
+                      setModalIndex(currentSlides[idx]);
+                      setModalOpen(true);
+                    }}
+                  >
                     <img
                       src={event.images[currentSlides[idx]]}
                       alt={event.title}
                       className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-700"
                     />
                   </div>
-
                   {/* Image Navigation */}
                   {event.images.length > 1 && (
                     <>
                       <button
                         className="absolute top-1/2 left-4 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-xl transition-all duration-200 z-10 hover:scale-110"
-                        onClick={() =>
+                        onClick={e => {
+                          e.stopPropagation();
                           setCurrentSlides((prev) => {
                             const updated = [...prev];
-                            updated[idx] =
-                              (updated[idx] - 1 + event.images.length) %
-                              event.images.length;
+                            updated[idx] = (updated[idx] - 1 + event.images.length) % event.images.length;
                             return updated;
-                          })
-                        }
+                          });
+                        }}
                         aria-label="Immagine precedente"
                       >
                         <ChevronLeft size={24} />
                       </button>
                       <button
                         className="absolute top-1/2 right-4 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-xl transition-all duration-200 z-10 hover:scale-110"
-                        onClick={() =>
+                        onClick={e => {
+                          e.stopPropagation();
                           setCurrentSlides((prev) => {
                             const updated = [...prev];
-                            updated[idx] =
-                              (updated[idx] + 1) % event.images.length;
+                            updated[idx] = (updated[idx] + 1) % event.images.length;
                             return updated;
-                          })
-                        }
+                          });
+                        }}
                         aria-label="Prossima immagine"
                       >
                         <ChevronRight size={24} />
                       </button>
-
                       {/* Dots indicator */}
                       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
                         {event.images.map((_, i) => (
                           <button
                             key={i}
-                            onClick={() => {
+                            onClick={e => {
+                              e.stopPropagation();
                               setCurrentSlides((prev) => {
                                 const updated = [...prev];
                                 updated[idx] = i;
@@ -179,7 +258,6 @@ const Event = () => {
                       </div>
                     </>
                   )}
-
                   {/* Status Badge */}
                   {event.status === "upcoming" && (
                     <div className="absolute top-6 left-6 bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wider shadow-lg">
@@ -187,10 +265,50 @@ const Event = () => {
                     </div>
                   )}
                 </div>
-
                 {/* Content Section */}
                 <div className="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col">
+                  {/* Short Description accanto alla galleria */}
+                  {event.shortDescription && (
+                    <div className="mb-4">
+                      <p className="text-blue-700 text-lg font-semibold italic">{event.shortDescription}</p>
+                    </div>
+                  )}
                   <div className="flex-grow">
+                          {/* MODAL LIGHTBOX GALLERIA */}
+                          {modalOpen && modalImages.length > 0 && (
+                            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80" onClick={() => setModalOpen(false)}>
+                              <div className="relative max-w-3xl w-full mx-4 bg-white rounded-2xl shadow-2xl flex flex-col items-center">
+                                <button className="absolute top-4 right-4 text-gray-700 hover:text-red-600 text-3xl font-bold" onClick={e => { e.stopPropagation(); setModalOpen(false); }}>&times;</button>
+                                <div className="flex items-center justify-center w-full h-[60vh]">
+                                  <button
+                                    className="p-2 text-gray-700 hover:text-blue-700 text-2xl"
+                                    onClick={e => { e.stopPropagation(); setModalIndex((modalIndex - 1 + modalImages.length) % modalImages.length); }}
+                                    aria-label="Precedente"
+                                  >
+                                    <ChevronLeft size={32} />
+                                  </button>
+                                  <img
+                                    src={modalImages[modalIndex].src}
+                                    alt={modalImages[modalIndex].caption || ""}
+                                    className="max-h-[55vh] max-w-full object-contain rounded-xl shadow-lg mx-4"
+                                    onClick={e => e.stopPropagation()}
+                                  />
+                                  <button
+                                    className="p-2 text-gray-700 hover:text-blue-700 text-2xl"
+                                    onClick={e => { e.stopPropagation(); setModalIndex((modalIndex + 1) % modalImages.length); }}
+                                    aria-label="Successivo"
+                                  >
+                                    <ChevronRight size={32} />
+                                  </button>
+                                </div>
+                                {modalImages[modalIndex].caption && (
+                                  <div className="p-4 text-center text-gray-700 text-lg italic">
+                                    {modalImages[modalIndex].caption}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          )}
                     {/* Event Info Header */}
                     <div className="mb-6">
                       <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">
@@ -202,7 +320,6 @@ const Event = () => {
                         </p>
                       )}
                     </div>
-
                     {/* Event Details Grid */}
                     <div className="grid grid-cols-1 gap-4 mb-6 bg-blue-50 rounded-xl p-6 border border-blue-100">
                       <div className="flex items-start gap-3">
@@ -234,7 +351,6 @@ const Event = () => {
                         </div>
                       </div>
                     </div>
-
                     {/* Description */}
                     <div className="mb-6">
                       <p className="text-gray-700 text-lg leading-relaxed mb-4">
@@ -246,7 +362,6 @@ const Event = () => {
                         </p>
                       )}
                     </div>
-
                     {/* Highlights */}
                     {event.highlights && event.highlights.length > 0 && (
                       <div className="mb-6">
@@ -263,7 +378,6 @@ const Event = () => {
                         </ul>
                       </div>
                     )}
-
                     {/* Tags */}
                     <div className="flex flex-wrap gap-2 mb-6">
                       {event.tags.map((tag) => (
@@ -276,7 +390,6 @@ const Event = () => {
                       ))}
                     </div>
                   </div>
-
                   {/* CTA Buttons */}
                   <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
                     <a
