@@ -4,7 +4,6 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai"; // Icone per men
 import {
   Home,
   Newspaper,
-  Calendar,
   Mic2,
   BookOpen,
   Users,
@@ -53,7 +52,7 @@ const Navbar = () => {
               News
             </NavLink>
           </li>
-          <li>
+          {/* <li>
             <NavLink
               to="/eventi"
               className={({ isActive }) =>
@@ -65,7 +64,7 @@ const Navbar = () => {
               <Calendar size={18} />
               Eventi
             </NavLink>
-          </li>
+          </li> */}
           {/*<li>
             <NavLink
               to="/sermons"

@@ -9,8 +9,8 @@ import Contact from "./components/contact/Contact";
 import News from "./components/news/News";
 import SabbathSchool from "./components/sabbathschool/SabbathSchool";
 import Sermons from "./components/sermons/Sermons";
-import Event from "./components/events/Event";
-import EventDetail from "./components/events/EventDetail";
+// import Event from "./components/events/Event";
+// import EventDetail from "./components/events/EventDetail";
 import Donazioni from "./components/donazioni/Donazioni";
 import Body from "./components/body/Body";
 import FindChurches from "./components/churches/FindChurches";
@@ -48,8 +48,8 @@ function App() {
             <Route path="/nuova-sede" element={<NewCampus />} />
             <Route path="/articoli" element={<Articles />} />
             <Route path="/articoli/:id" element={<ArticleDetail />} />
-            <Route path="/eventi" element={<Event />} />
-            <Route path="/eventi/:id" element={<EventDetail />} />
+            {/* <Route path="/eventi" element={<Event />} /> */}
+            {/* <Route path="/eventi/:id" element={<EventDetail />} /> */}
             <Route path="/biblioteca" element={<Biblioteca />} />
             <Route path="/biblioteca/:id" element={<LettoreLibro />} />
             <Route path="/donazioni" element={<Donazioni />} />
