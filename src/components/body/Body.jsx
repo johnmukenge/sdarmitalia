@@ -5,11 +5,11 @@ const handleImgError = (e) => {
 };
 
 import { Link } from "react-router-dom";
-import sabbathLesson from "../../assets/sabbathLesson32026.png";
+import sabbathLesson from "../../assets/sabbathLesson42026.png";
 import sermonImg from "../../assets/sermon.jpg";
 import bibleStudyImg from "../../assets/bible-study.jpg";
 import articoli from "../../data/articoli";
-import Lezionario from "../../documents/Lezionario-3-2026.pdf";
+import Lezionario from "../../documents/Lezionario-4-2026.pdf";
 import NewsSlider from "../news/NewsSlider";
 import Header from "../header/Header";
 
@@ -84,40 +84,41 @@ const Body = () => {
             <h2 className="text-3xl font-bold mb-4">Lezioni della Scuola del Sabato</h2>
             <div className="bg-white p-6 rounded-lg shadow-lg max-w-3xl overflow-y-auto h-96">
               <p className="text-gray-700 text-justify leading-relaxed">
-                La serie di lezioni per lo studio di questo trimestre, "Camminare con Gesù", è ba-
-                sata sul libro Steps to Christ (Passi verso Gesù). Questo può essere letto, capitolo
-                dopo capitolo, come un commentario alle lezioni delle Scritture.
-                Alcuni studenti della Scuola del Sabato ricorderanno quando questo soggetto fu
-                trattato l’ultima volta, nel primo trimestre del 1980. È per noi una gioia ripresen-
-                tarlo oggi con una nuova veste e materiale aggiuntivo, ma con le stesse profonde
-                verità annunciate tanto tempo fa.
-                Troppo spesso gli uomini pensano al loro Padre celeste come a qualcuno di fred-
-                do e distante, un giudice severo e austero. Essi trascurano la profondità del Suo
-                amore verso di loro e la tenera cura che Egli custodisce nel Suo cuore per tutti i
-                Suoi figli.
-                L’amore di Dio dovrebbe essere la prima cosa a essere presentata. A questo deve
-                poi seguire la realtà che il peccatore è impotente e senza speranza, e ha bisogno di
-                un Salvatore. La vita di Cristo, che venne per salvare i peccatori, dimostra che vi
-                è una via sicura per ritornare al Padre celeste.
-                Gli argomenti trattati in queste lezioni riguardano le esperienze fondamentali del-
-                la vita cristiana e sono particolarmente adatti al credente nuovo nella fede che de-
-                sidera crescere nella grazia. Tutti i credenti dovrebbero rivedere questi temi di
-                volta in volta, non solo per il proprio beneficio, ma anche per conoscere la via mi-
-                gliore per aiutare altri a venire a Cristo.
-                Una presentazione ordinata delle verità dottrinali può condurre a una chiara com-
-                prensione e alla loro accettazione, e rendere una persona idonea a essere accolta
-                come membro di chiesa. Ma se tale persona non viene messa in comunione con
-                Cristo, essa non ha alcuna vita reale — vita eterna. In verità, solo colui che "crede
-                nel Figliuolo ha vita eterna" (Giovanni 3:36).
-                Ogni membro della Scuola del Sabato dovrebbe avere la testimonianza dello Spi-
-                rito insieme al proprio spirito di essere realmente adottato nella famiglia di Dio.
-                Ciascuno dovrebbe comprendere che il proprio esempio, la propria continua di-
-                pendenza dal Padre celeste, in ogni tempo e per ogni cosa, devono essere reali e
-                pratici. È necessario qualcosa di più di un debole amore umano. Tutti hanno biso-
-                gno dell’amore di Dio — dell’amore disinteressato di Dio — impiantato nel cuo-
-                re e nell’anima, affinché possano amare come Egli ha amato.
-                Possa questa essere l’esperienza di ogni singolo membro della Scuola del Sabato.
-              
+                Nel considerare alcune epistole di Paolo — in particolare le lettere ai Filippesi, ai Colossesi e
+                ai Tessalonicesi — risuona chiaramente un messaggio vitale e completo. In esse riconoscia-
+                mo il nostro bisogno di un elevato progresso nel carattere cristiano, così come di comprende-
+                re le verità dottrinali fondamentali in preparazione al ritorno del nostro Signore.
+                Queste lettere furono scritte quasi 2.000 anni fa, eppure sono altamente rilevanti per noi
+                oggi. Redatte tutte nell’arco di dieci anni, ciascuna porta un potente messaggio per il nostro
+                tempo. L’epistola ai Filippesi esprime la gioia dell’apostolo anche mentre era imprigionato
+                per la fede; quella ai Colossesi — anch’essa scritta dal carcere — rivela un autentico quadro
+                dottrinale del cristianesimo; e le due epistole ai Tessalonicesi spiegano con singolare chiarez-
+                za gli eventi degli ultimi giorni a credenti che stavano affrontando persecuzioni.
+                «Vi sono oggi nel mondo molti che chiudono gli occhi davanti alle prove che Cristo ha dato
+                per avvertire gli uomini della Sua venuta. Essi cercano di calmare ogni apprensione, mentre
+                allo stesso tempo i segni della fine si stanno rapidamente adempiendo e il mondo si affretta
+                verso il tempo in cui il Figlio dell’uomo sarà rivelato sulle nuvole del cielo. Paolo insegna che
+                è peccato essere indifferenti ai segni che devono precedere la seconda venuta di Cristo. Colo-
+                ro che sono colpevoli di questa negligenza li chiama figli della notte e delle tenebre. Egli in-
+                coraggia i vigilanti e attenti con queste parole: “Ma voi, fratelli, non siete nelle tenebre, così
+                che quel giorno vi sorprenda come un ladro; voi tutti siete figli della luce e figli del giorno;
+                noi non siamo della notte né delle tenebre. Non dormiamo dunque come gli altri, ma veglia-
+                mo e siamo sobri.”» — The Acts of the Apostles, p. 260.
+                «Proprio davanti a noi vi è la lotta finale del grande conflitto quando, con “ogni sorta di por-
+                tenti, di segni e di prodigi bugiardi e con ogni inganno d’iniquità”, Satana opererà per travi-
+                sare il carattere di Dio, per “sedurre, se fosse possibile, anche gli eletti”. Se mai vi fu un po-
+                polo che avesse bisogno di una luce dal cielo in costante aumento, è il popolo che, in questo
+                tempo di pericolo, Dio ha chiamato a essere depositario della Sua santa legge e a rivendicare
+                il Suo carattere davanti al mondo. Coloro ai quali è stato affidato un incarico così sacro devo-
+                no essere spiritualizzati, elevati e vivificati dalle verità che professano di credere. Mai la
+                chiesa ebbe tanto bisogno e mai Dio fu tanto desideroso che essa godesse dell’esperienza de-
+                scritta nella lettera di Paolo ai Colossesi quando egli scrisse: “Non cessiamo di pregare per
+                voi e di chiedere che siate ripieni della conoscenza della sua volontà in ogni sapienza e intel-
+                ligenza spirituale, perché camminiate in modo degno del Signore per piacergli in ogni cosa,
+                portando frutto in ogni opera buona e crescendo nella conoscenza di Dio.”» — Testimonies
+                for the Church, vol. 5, p. 746. [Corsivo dell’autore.]
+                Possa questa essere la nostra esperienza!
+
                 Il Dipartimento della Scuola del Sabato della Conferenza Generale
               </p>
             </div>
