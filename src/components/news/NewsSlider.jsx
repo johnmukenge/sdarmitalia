@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Calendar, Eye } from "lucide-react";
-import apiClient from "../../services/apiClient";
+import { ChevronLeft, ChevronRight, Calendar, Eye, Download } from "lucide-react";
 import notizie from "../../data/notizie";
 
 /**
@@ -23,51 +22,12 @@ const NewsSlider = ({ limit = 5 }) => {
   const [autoPlay, setAutoPlay] = useState(true);
 
   useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        setLoading(true);
-
-        // Prova prima a caricare dalla API del database
-        console.log(`📰 Caricamento news da API con limit=${limit}`);
-        const data = await apiClient.getNews({ limit });
-
-        // Estrai i dati dalla risposta API
-        let items = data.data?.news || data.news || [];
-
-        if (items && items.length > 0) {
-          // 🔄 Ordina per data di pubblicazione (più recenti prima)
-          items.sort(
-            (a, b) =>
-              new Date(b.createdAt || b.publishedAt) -
-              new Date(a.createdAt || a.publishedAt)
-          );
-
-          console.log(`✅ API: ${items.length} notizie caricate dal database`);
-          setNewsItems(items);
-          setLoading(false);
-          return;
-        } else {
-          throw new Error("Nessuna notizia trovata nell'API");
-        }
-      } catch (apiErr) {
-        // Se API fallisce, usa il fallback locale
-        console.warn(
-          "⚠️ API fallback - caricamento da dati locali:",
-          apiErr.message
-        );
-        let localNews = notizie.slice(0, limit);
-        // 🔄 Ordina per data di pubblicazione (più recenti prima)
-        localNews.sort(
-          (a, b) =>
-            new Date(b.createdAt || b.publishedAt) -
-            new Date(a.createdAt || a.publishedAt)
-        );
-        setNewsItems(localNews);
-        setLoading(false);
-      }
-    };
-
-    fetchNews();
+    setLoading(true);
+    const localNews = [...notizie]
+      .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+      .slice(0, limit);
+    setNewsItems(localNews);
+    setLoading(false);
   }, [limit]);
 
   // Auto-play
@@ -94,6 +54,17 @@ const NewsSlider = ({ limit = 5 }) => {
   const goToSlide = (index) => {
     setAutoPlay(false);
     setCurrentIndex(index);
+  };
+
+  const handleDownload = (fileUrl, title) => {
+    if (!fileUrl) return;
+
+    const link = document.createElement("a");
+    link.href = encodeURI(fileUrl);
+    link.download = `${title || "rivista"}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   if (loading || newsItems.length === 0) {
@@ -199,13 +170,25 @@ const NewsSlider = ({ limit = 5 }) => {
                   </div>
                 </div>
 
-                {/* Read More Button */}
-                <button
-                  onClick={() => navigate(`/news/${news.id || news._id}`)}
-                  className="self-start sm:self-auto px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg active:scale-95"
-                >
-                  Leggi di più →
-                </button>
+                <div className="flex items-center gap-2">
+                  {news.file && (
+                    <button
+                      onClick={() => handleDownload(news.file, news.title)}
+                      className="self-start sm:self-auto px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg active:scale-95 inline-flex items-center gap-2"
+                    >
+                      <Download size={16} />
+                      Scarica rivista
+                    </button>
+                  )}
+
+                  {/* Read More Button */}
+                  <button
+                    onClick={() => navigate(`/news/${news.id || news._id}`)}
+                    className="self-start sm:self-auto px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg active:scale-95"
+                  >
+                    Leggi di più →
+                  </button>
+                </div>
               </div>
             </div>
           </div>

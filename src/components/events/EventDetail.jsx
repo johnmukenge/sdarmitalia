@@ -7,6 +7,32 @@ import apiClient from "../../services/apiClient";
 const ConferenzaFlyer1 = new URL("../../assets/news/Conferenza Aprile 2026.jpeg", import.meta.url).href;
 const ConferenzaFlyer2 = new URL("../../assets/news/Conferenza aprile 2026 2.jpeg", import.meta.url).href;
 
+const fallbackEventDetails = [
+  {
+    id: "evento-amministrazione-cristiana-aprile-2026",
+    title: "Conferenza sull'Amministrazione Cristiana",
+    images: [ConferenzaFlyer1, ConferenzaFlyer2],
+    description:
+      "Un evento speciale dedicato all'amministrazione cristiana, con messaggi biblici, momenti di preghiera e condivisione fraterna.",
+    longDescription:
+      "La Conferenza sull'amministrazione Cristiana rappresenta un'opportunità unica per approfondire la nostra relazione con Dio attraverso una gestione responsabile delle risorse che Egli ci ha affidato. Il programma include sessioni di studio biblico, workshop pratici sull'amministrazione, momenti di lode e adorazione, e testimonianze ispiranti.",
+    date: "17 aprile 2026 - 19 aprile 2026",
+    time: "Venerdì ore 19:00 - Domenica ore 16:00",
+    location: "Italia",
+    organizer: "Campo Italiano",
+    tags: ["conferenza", "amministrazione", "preghiera", "comunità"],
+    highlights: [
+      "Ospite: Tesoriere della GC - Pst. Guidini Wagner",
+      "Workshop tematici sull'amministrazione Cristiana",
+      "Momenti di musica sacra con Quartetto del Brasile e Portogallo",
+      "Momenti di preghiera e comunione",
+      "Programma specifico per le donne",
+    ],
+    status: "upcoming",
+    featured: true,
+  },
+];
+
 
 const EventDetail = () => {
   const { id } = useParams();
@@ -51,6 +77,11 @@ const EventDetail = () => {
         }
       } catch (error) {
         console.error('Errore nel caricamento evento:', error);
+
+        const fallback = fallbackEventDetails.find((item) => item.id === id);
+        if (fallback) {
+          setEvent(fallback);
+        }
       } finally {
         setLoading(false);
       }

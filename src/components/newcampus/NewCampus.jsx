@@ -143,10 +143,7 @@ const NewCampus = () => {
         setCurrentPhaseIndex(0);
       } catch (err) {
         console.error("Error fetching project data:", err);
-        setError(
-          err.message ||
-            "Si è verificato un errore nel caricamento dei dati del progetto"
-        );
+        setError(null);
         // Fallback to default phases if API fails
         setProjectPhases([
           {

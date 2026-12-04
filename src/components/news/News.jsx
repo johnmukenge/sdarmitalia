@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, Search, Filter, Calendar, Eye } from "lucide-react";
-import apiClient from "../../services/apiClient";
+import notizie from "../../data/notizie";
 import NewsCard from "./NewsCard";
 import {
   ErrorDisplay,
@@ -42,24 +42,15 @@ const News = () => {
   const [sortBy, setSortBy] = useState("recente");
   const [showFilters, setShowFilters] = useState(false);
 
-  // Carica notizie dall'API
+  // Carica solo notizie locali
   useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        setLoading(true);
-        const data = await apiClient.getNews({ limit: 50 });
-        setNews(data.data?.news || data.news || []);
-        setError(null);
-      } catch (err) {
-        console.error("Errore nel caricamento delle notizie:", err);
-        setError(err.message);
-        setNews([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchNews();
+    setLoading(true);
+    const localNews = [...notizie].sort(
+      (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)
+    );
+    setNews(localNews);
+    setError(null);
+    setLoading(false);
   }, []);
 
   // Estrai categorie uniche

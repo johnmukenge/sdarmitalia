@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Calendar, User, Eye, Tag, Share2 } from "lucide-react";
+import { ArrowLeft, Calendar, User, Eye, Tag, Share2, Download } from "lucide-react";
 import apiClient from "../../services/apiClient";
 import notizie from "../../data/notizie";
 import { ErrorDisplay, LoadingSpinner } from "../common/ErrorBoundary";
@@ -141,6 +141,17 @@ const NewsDetails = () => {
         url: window.location.href,
       });
     }
+  };
+
+  const handleDownload = () => {
+    if (!newsItem?.file) return;
+
+    const link = document.createElement("a");
+    link.href = encodeURI(newsItem.file);
+    link.download = `${newsItem.title || "rivista"}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   if (loading) {
@@ -298,6 +309,18 @@ const NewsDetails = () => {
                 {newsItem.content}
               </div>
             </div>
+
+            {newsItem.file && (
+              <div className="pt-4 border-t border-gray-200">
+                <button
+                  onClick={handleDownload}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition-colors"
+                >
+                  <Download size={18} />
+                  Scarica la rivista
+                </button>
+              </div>
+            )}
           </div>
         </article>
 

@@ -54,6 +54,35 @@ const getYear = (dateString) => {
   return d.getFullYear();
 };
 
+const fallbackEvents = [
+  {
+    id: "evento-amministrazione-cristiana-aprile-2026",
+    title: "Conferenza sull'Amministrazione Cristiana",
+    shortDescription:
+      "Sii tu una benedizione - Un fine settimana di crescita spirituale e comunione fraterna.",
+    gallery: aprile2026Gallery,
+    images: aprile2026Gallery.map((img) => img.src),
+    description:
+      "Un evento speciale dedicato all'amministrazione cristiana, con messaggi biblici, momenti di preghiera e condivisione fraterna.",
+    date: "17 aprile 2026 - 19 aprile 2026",
+    rawDate: "2026-04-17",
+    year: 2026,
+    time: "Venerdì ore 19:00 - Domenica ore 16:00",
+    location: "Italia",
+    organizer: "Campo Italiano",
+    tags: ["conferenza", "amministrazione", "preghiera", "comunità"],
+    highlights: [
+      "Ospite: Tesoriere della GC - Pst. Guidini Wagner",
+      "Workshop tematici sull'amministrazione Cristiana",
+      "Momenti di musica sacra con Quartetto del Brasile e Portogallo",
+      "Momenti di preghiera e comunione",
+      "Programma specifico per le donne",
+    ],
+    status: "upcoming",
+    featured: true,
+  },
+];
+
 const Event = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -113,6 +142,10 @@ const Event = () => {
         setAvailableYears(years);
       } catch (error) {
         console.error('Errore nel caricamento eventi:', error);
+        setEvents(fallbackEvents);
+        setCurrentSlides(fallbackEvents.map(() => 0));
+        setAvailableYears([2026]);
+        setSelectedYear(2026);
       } finally {
         setLoading(false);
       }
