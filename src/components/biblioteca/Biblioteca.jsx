@@ -166,6 +166,22 @@ const Pubblicazioni = () => {
   const [selectedYear, setSelectedYear] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
+  const resolveCoverSrc = (coverPath) => {
+    if (!coverPath) return "";
+
+    // Converte i path legacy /src/assets/... in URL valide in build/runtime Vite
+    if (coverPath.startsWith("/src/assets/")) {
+      try {
+        const fileName = coverPath.replace("/src/assets/", "");
+        return new URL(`../../assets/${fileName}`, import.meta.url).href;
+      } catch {
+        return "";
+      }
+    }
+
+    return coverPath;
+  };
+
   const activeCategory = categorieSidebar.find((cat) => cat.key === selectedSection);
   const currentItems = useMemo(() => pubblicazioni[selectedSection] || [], [selectedSection]);
   const anni = useMemo(() => getYearsFor(currentItems), [currentItems]);
@@ -305,7 +321,7 @@ const Pubblicazioni = () => {
                     <div className="flex-1 flex flex-col items-center text-center">
                       {doc.cover ? (
                         <img
-                          src={doc.cover}
+                          src={resolveCoverSrc(doc.cover)}
                           alt={doc.nome}
                           className="w-32 h-44 object-cover rounded mb-3 shadow cursor-pointer hover:scale-[1.02] transition"
                           loading="lazy"
